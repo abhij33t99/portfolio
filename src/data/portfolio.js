@@ -64,7 +64,7 @@ const portfolio = {
       description:
         "High-throughput Spark pipelines on Cosmos DB and Hive/Parquet processing 1B+ global cardholder behaviour records across 11 production signals.",
       tags: ["Apache Spark", "Cosmos DB", "Hive", "Parquet"],
-      metric: "1B+ records",
+      metric: "1B+",
       gradient: ["#7c5cff", "#06b6d4"],
     },
     {

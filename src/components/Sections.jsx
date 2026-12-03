@@ -138,11 +138,20 @@ export function Work() {
   const sx = useSpring(x, { stiffness: 120, damping: 30 });
 
   useEffect(() => {
-    const measure = () =>
-      trackRef.current && setDist(Math.max(0, trackRef.current.scrollWidth - window.innerWidth));
-    measure();
+    const track = trackRef.current;
+    if (!track) return;
+    // Re-measure whenever the track's size changes (web fonts loading, images, resize),
+    // so the last card always scrolls fully into view.
+    const measure = () => setDist(Math.max(0, track.scrollWidth - window.innerWidth));
+    const ro = new ResizeObserver(measure);
+    ro.observe(track);
+    [...track.children].forEach((c) => ro.observe(c));
+    document.fonts?.ready.then(measure);
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, [desktop]);
 
   if (!data.projects.length) return null;
