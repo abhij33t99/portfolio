@@ -31,7 +31,6 @@ const portfolio = {
     { label: "LinkedIn", url: "https://www.linkedin.com/in/abhijeet-karmakar-4a47a6224/" },
     { label: "GitHub", url: "https://github.com/abhij33t99" },
     { label: "LeetCode", url: "https://leetcode.com/" }, // TODO: add your LeetCode username
-    { label: "macOS Portfolio", url: "https://abhij33t99.github.io/MacOSportfolio/" },
   ],
 
   // ---------- About (revealed word-by-word on scroll) ----------
